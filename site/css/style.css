@@ -89,6 +89,7 @@ section { padding: clamp(3rem, 7vw, 5.5rem) 0; }
 .guide dt { color: var(--ink); font-size: 1.1875rem; font-weight: 700; }
 .guide dd { margin: .5rem 0 0; }
 .guide dd p { margin: 0; }
+.guide dd p + p { margin-top: .5rem; }
 .guide table { width: 100%; margin-top: .25rem; border-collapse: collapse; }
 .guide th, .guide td { padding: .5rem 0; border-bottom: 1px solid var(--line); }
 .guide tr:last-child > * { border-bottom: 0; }
@@ -96,6 +97,10 @@ section { padding: clamp(3rem, 7vw, 5.5rem) 0; }
 .guide td { font-weight: 600; text-align: right; }
 
 /* 식사 공간 */
+.supplies { margin: 1rem 0 0; }
+.supplies > div { display: flex; gap: 1rem; margin-top: .25rem; }
+.supplies dt { flex: none; color: var(--ink); font-weight: 700; }
+.supplies dd { margin: 0; }
 .dining { display: grid; grid-template-columns: 2fr 1fr 1fr; grid-template-rows: 300px 240px; gap: .75rem; margin-top: 2rem; }
 .dining img { width: 100%; height: 100%; object-fit: cover; border-radius: 6px; }
 .dining img:nth-child(1) { grid-row: 1; }
