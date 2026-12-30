@@ -1,0 +1,138 @@
+:root {
+  --ink: #211d52;      /* 로고 테두리 남색 */
+  --blue: #1769aa;     /* 로고 나비 파랑 */
+  --tint: #edf3f8;
+  --line: #ccd8e3;
+  --text: #2c2f3f;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  color: var(--text);
+  background: #fff;
+  font: 400 1.0625rem/1.7 "IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+img { display: block; max-width: 100%; height: auto; }
+a { color: var(--blue); text-underline-offset: .2em; }
+a[href^="tel:"] { white-space: nowrap; }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+h1, h2, h3 { margin: 0; color: var(--ink); line-height: 1.35; text-wrap: balance; }
+h1 { font-size: clamp(1.75rem, 4vw, 2.625rem); }
+h2 { font-size: clamp(1.5rem, 3vw, 2rem); }
+h3 { font-size: 1.1875rem; }
+p { margin: .5rem 0 0; }
+
+.wrap { width: min(1120px, 100% - 2.5rem); margin-inline: auto; }
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: 1rem; top: 1rem; z-index: 10; padding: .5rem 1rem; background: #fff; }
+.lead { font-size: 1.1875rem; }
+section { padding: clamp(3rem, 7vw, 5.5rem) 0; }
+.tint { background: var(--tint); }
+.page-top { padding-top: clamp(2rem, 5vw, 3.5rem); }
+
+/* 머리말 */
+.site-header { border-bottom: 1px solid var(--line); }
+.site-header .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; }
+.logo img { width: auto; height: 48px; }
+.site-header nav { display: flex; gap: 2rem; }
+.site-header nav a { padding: 1.25rem 0; color: var(--ink); font-weight: 600; text-decoration: none; border-bottom: 3px solid transparent; }
+.site-header nav a:hover, .site-header nav a[aria-current] { color: var(--blue); border-color: currentColor; }
+
+/* 버튼 */
+.buttons { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.75rem; }
+.button { padding: .7rem 1.5rem; border: 2px solid var(--ink); border-radius: 6px; background: var(--ink); color: #fff; font-weight: 600; text-decoration: none; }
+.button:hover { background: var(--blue); border-color: var(--blue); }
+.button.outline { background: none; color: var(--ink); }
+.button.outline:hover { color: var(--blue); }
+.button.light { background: #fff; border-color: #fff; color: var(--ink); }
+.button.light:hover { background: var(--tint); }
+.button.ghost { background: none; border-color: #fff; }
+.button.ghost:hover { background: rgb(255 255 255 / .18); }
+
+/* 첫 화면 */
+.hero { display: grid; grid-template-columns: 7fr 3fr; height: clamp(460px, 68vh, 680px); padding: 0; }
+.hero-sea { position: relative; min-height: 0; background: var(--ink); }
+.hero-sea > img, .hero-building { width: 100%; height: 100%; object-fit: cover; }
+.hero { overflow: hidden; }
+.hero-building { min-height: 0; object-position: 50% 45%; }
+.hero-text {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column; justify-content: flex-end;
+  padding: clamp(1.5rem, 4vw, 3.5rem);
+  padding-left: max(1.25rem, (100vw - 1120px) / 2);
+  color: #fff;
+  background: linear-gradient(to top, rgb(16 20 58 / .88), rgb(16 20 58 / .5) 50%, transparent 85%);
+}
+.hero-text h1 { color: #fff; }
+.hero-text p { max-width: 32em; }
+
+/* 객실 */
+.rooms { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5rem 1.5rem; margin: 2rem 0 0; padding: 0; list-style: none; }
+.rooms img { width: 100%; border-radius: 6px; }
+.rooms h3 { margin-top: .875rem; }
+.rooms p { margin-top: .125rem; }
+
+/* 식사 공간 */
+.dining { display: grid; grid-template-columns: 2fr 1fr 1fr; grid-template-rows: 300px 240px; gap: .75rem; margin-top: 2rem; }
+.dining img { width: 100%; height: 100%; object-fit: cover; border-radius: 6px; }
+.dining img:nth-child(1) { grid-row: 1; }
+.dining img:nth-child(2) { grid-row: 1; grid-column: 2 / 4; object-position: 50% 60%; }
+
+/* 지도 */
+.map { display: grid; place-items: center; height: 420px; margin-top: 1.5rem; padding: 1rem; border-radius: 6px; background: var(--tint); text-align: center; }
+.tint .map { background: #fff; }
+
+/* 예약 */
+.booking { display: block; width: 100%; height: 2500px; margin-top: 1.5rem; border: 0; }
+
+/* 관광지 */
+.place { display: grid; grid-template-columns: 11fr 9fr; gap: clamp(1.5rem, 4vw, 3.5rem); align-items: center; margin-top: 2.5rem; }
+.place img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 6px; }
+.place a { display: inline-block; margin-top: 1rem; font-weight: 600; }
+
+/* 버스 안내 */
+.route { display: grid; gap: 1rem; margin: 1.5rem 0 0; padding-left: 1.5rem; }
+.route li::marker { color: var(--blue); font-weight: 700; }
+.bus { padding: .1rem .55rem; border-radius: 4px; background: var(--blue); color: #fff; font-weight: 600; }
+
+/* 꼬리말 */
+.site-footer { padding: 3rem 0; background: var(--ink); color: #dfe3f3; font-size: 1rem; }
+.site-footer .wrap { display: flex; flex-wrap: wrap; gap: 2rem 5rem; }
+.site-footer h2 { color: #fff; font-size: 1.125rem; }
+.site-footer p { margin-top: .25rem; }
+.site-footer a { color: #fff; }
+.site-footer .copyright { width: 100%; font-size: .9375rem; }
+
+.action-bar { display: none; }
+
+@media (max-width: 760px) {
+  .site-header .wrap { flex-direction: column; }
+  .logo { margin-top: .5rem; }
+  .logo img { height: 42px; }
+  .site-header nav { width: 100%; justify-content: space-between; gap: .5rem; }
+  .site-header nav a { padding: .75rem 0; font-size: 1rem; }
+  .hero { grid-template-columns: 1fr; height: auto; }
+  .hero-sea { height: 430px; }
+  .hero-building { height: 380px; }
+  .rooms { grid-template-columns: 1fr 1fr; gap: 1.5rem .875rem; }
+  .rooms h3 { font-size: 1.0625rem; }
+  .rooms p { font-size: .9375rem; }
+  .dining { grid-template-columns: 1fr 1fr; grid-template-rows: 230px 190px 190px; }
+  .dining img:nth-child(1) { grid-column: 1 / 3; }
+  .dining img:nth-child(2) { grid-row: auto; grid-column: auto; }
+  .map { height: 320px; }
+  .place { grid-template-columns: 1fr; gap: 1rem; }
+
+  .has-bar .site-footer { padding-bottom: calc(6rem + env(safe-area-inset-bottom)); }
+  .action-bar { position: fixed; inset: auto 0 0; z-index: 5; display: flex; padding-bottom: env(safe-area-inset-bottom); background: #fff; border-top: 1px solid var(--line); }
+  .action-bar a { flex: 1; line-height: 3.5rem; color: var(--ink); font-weight: 600; text-align: center; text-decoration: none; }
+  .action-bar .primary { background: var(--ink); color: #fff; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
