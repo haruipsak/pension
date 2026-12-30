@@ -12,8 +12,9 @@
 
 | 주소 | 파일 | 내용 |
 |---|---|---|
-| `/` | `site/index.html` | 객실 정보, 식사 공간, 위치 |
+| `/` | `site/index.html` | 객실 정보, 바베큐장, 핵심 이용 안내, 위치 |
 | `/reserv` | `site/reserv/index.html` | 야놀자 예약 화면 |
+| `/guide` | `site/guide/index.html` | 전체 이용 안내 (시간·주차·요금은 메인에도 있어 함께 수정) |
 | `/gallery` | `site/gallery/index.html` | 주변 관광지 |
 | `/contact` | `site/contact/index.html` | 지도, 버스 안내 |
 
