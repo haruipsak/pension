@@ -6,9 +6,45 @@
 
 ---
 
-## 🛠 기술 스택
+## 📌 현재 구성 (정적 사이트)
 
-### Backend & Frontend
+예약 기능을 야놀자 예약 화면(iframe)으로 옮기면서 자체 서버와 DB, 관리자 페이지가 필요 없어져 정적 사이트로 전환했습니다.
+
+| 주소 | 파일 | 내용 |
+|---|---|---|
+| `/` | `site/index.html` | 객실 정보, 식사 공간, 위치 |
+| `/reserv` | `site/reserv/index.html` | 야놀자 예약 화면 |
+| `/gallery` | `site/gallery/index.html` | 주변 관광지 |
+| `/contact` | `site/contact/index.html` | 지도, 버스 안내 |
+
+* 빌드 과정이 없습니다. HTML을 고치면 바로 반영됩니다.
+* 머리말과 꼬리말은 페이지마다 들어 있으므로 전화번호나 메뉴를 바꿀 때는 `site` 전체에서 검색해 함께 고칩니다.
+* 카카오맵은 카카오 개발자 콘솔에 등록된 도메인에서만 표시됩니다.
+
+### 로컬에서 보기
+
+```bash
+python3 -m http.server 8000 --directory site
+```
+
+### 배포
+
+**Docker (Nginx)** — `PORT` 환경 변수로 포트를 바꿀 수 있으며 기본값은 8082입니다.
+
+```bash
+docker build -t pension . && docker run -d --name pension -p 8082:8082 pension
+```
+
+**기존 Tomcat** — `ROOT.war`와 `webapps/ROOT` 폴더를 치우고 `site` 폴더의 내용을 `webapps/ROOT`에 복사합니다.
+
+---
+
+## 🗂 이전 버전 (Spring Boot)
+
+전환 전 마지막 커밋은 `bf6d18b`입니다. 아래는 이 버전 기준의 기록입니다.
+
+### 🛠 기술 스택
+
 * **언어 (Languages)**
   * Java, JavaScript (ES6+), SQL, HTML5/CSS3
 * **프레임워크 (Frameworks)**
@@ -26,7 +62,7 @@
 
 ---
 
-## 🚀 주요 성과
+### 🚀 주요 성과
 
 1. **CI/CD 자동화 배포 및 형상 관리**
     * Docker와 Jenkins를 연동하여 소스 코드 병합 시 빌드부터 배포까지 전 과정 자동화

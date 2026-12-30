@@ -1,0 +1,29 @@
+# ${PORT}는 컨테이너가 시작될 때 환경 변수 값으로 바뀝니다.
+server {
+    listen ${PORT};
+    root /usr/share/nginx/html;
+    charset utf-8;
+    server_tokens off;
+    absolute_redirect off;
+    error_page 404 /404.html;
+
+    gzip on;
+    gzip_types text/css application/javascript application/xml image/svg+xml;
+
+    add_header X-Content-Type-Options nosniff always;
+    add_header Referrer-Policy strict-origin-when-cross-origin always;
+
+    location / {
+        try_files $uri $uri/index.html =404;
+        expires -1;
+    }
+
+    location /img/ {
+        expires 30d;
+    }
+
+    # 없어진 자체 예약 페이지
+    location = /reservation {
+        return 301 /reserv/;
+    }
+}
