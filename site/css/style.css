@@ -12,7 +12,8 @@ body {
   margin: 0;
   color: var(--text);
   background: #fff;
-  font: 400 1.0625rem/1.7 "IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  font: 400 1.0625rem/1.65 "Pretendard Variable", Pretendard, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  letter-spacing: -.01em;
   word-break: keep-all;
   overflow-wrap: break-word;
 }
@@ -20,7 +21,7 @@ img { display: block; max-width: 100%; height: auto; }
 a { color: var(--blue); text-underline-offset: .2em; }
 a[href^="tel:"] { white-space: nowrap; }
 :focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
-h1, h2, h3 { margin: 0; color: var(--ink); line-height: 1.35; text-wrap: balance; }
+h1, h2, h3 { margin: 0; color: var(--ink); line-height: 1.3; letter-spacing: -.025em; text-wrap: balance; }
 h1 { font-size: clamp(1.75rem, 4vw, 2.625rem); }
 h2 { font-size: clamp(1.5rem, 3vw, 2rem); }
 h3 { font-size: 1.1875rem; }
