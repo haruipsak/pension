@@ -2,7 +2,7 @@
 
 > **실제 운영 중인 서비스의 예약 플랫폼 구축부터 인프라 자동화 배포까지 전 과정을 경험한 프로젝트입니다.**
 > * **서비스 주소:** [https://ndpension.com/](https://ndpension.com/)
-> * **개발 기간:** 2025.07.01 ~ 2025.08.14 (약 1.5개월)
+> * **개발 기간:** 2025.07.28 ~ 2025.08.09
 
 ---
 
@@ -17,28 +17,11 @@
 | `/gallery` | `site/gallery/index.html` | 주변 관광지 |
 | `/contact` | `site/contact/index.html` | 지도, 버스 안내 |
 
-* 빌드 과정이 없습니다. HTML을 고치면 바로 반영됩니다.
+* Docker와 Jenkins를 연동하여 Jenkins 실행 시 빌드부터 배포까지 전 과정 자동화
 * 머리말과 꼬리말은 페이지마다 들어 있으므로 전화번호나 메뉴를 바꿀 때는 `site` 전체에서 검색해 함께 고칩니다.
 * 카카오맵은 카카오 개발자 콘솔에 등록된 도메인에서만 표시됩니다.
-
-### 로컬에서 보기
-
-```bash
-python3 -m http.server 8000 --directory site
-```
-
-### 배포
-
-**Docker (Nginx)** — `PORT` 환경 변수로 포트를 바꿀 수 있으며 기본값은 8082입니다.
-
-```bash
-docker build -t pension . && docker run -d --name pension -p 8082:8082 pension
-```
-
-**기존 Tomcat** — `ROOT.war`와 `webapps/ROOT` 폴더를 치우고 `site` 폴더의 내용을 `webapps/ROOT`에 복사합니다.
-
----
-
+* 실사용자의 관리 편의성을 고려하여 자체 예약 시스템을 외부 예약 솔루션으로 전환 (초기 '떠나요' → 현재 '야놀자')
+  
 ## 🗂 이전 버전 (Spring Boot)
 
 전환 전 마지막 커밋은 `bf6d18b`입니다. 아래는 이 버전 기준의 기록입니다.
