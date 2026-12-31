@@ -4,18 +4,18 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>난다펜션 | 보령 대천해수욕장 펜션</title>
-  <meta name="description" content="충남 보령 대천해수욕장 여행을 위한 난다펜션. 커플룸부터 최대 10인 복층 투룸까지, 객실 정보를 보고 온라인으로 예약하세요.">
+  <meta name="description" content="대천해수욕장까지 도보 5분, 최대 10인 복층 투룸이 있는 보령 난다펜션. 비가 와도 이용할 수 있는 바베큐장과 엘리베이터가 있습니다.">
   <link rel="canonical" href="https://ndpension.com/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="난다펜션">
   <meta property="og:title" content="난다펜션 | 보령 대천해수욕장 펜션">
-  <meta property="og:description" content="충남 보령 대천해수욕장 여행을 위한 난다펜션. 커플룸부터 최대 10인 복층 투룸까지, 객실 정보를 보고 온라인으로 예약하세요.">
+  <meta property="og:description" content="대천해수욕장까지 도보 5분, 최대 10인 복층 투룸이 있는 보령 난다펜션. 비가 와도 이용할 수 있는 바베큐장과 엘리베이터가 있습니다.">
   <meta property="og:url" content="https://ndpension.com/">
   <meta property="og:image" content="https://ndpension.com/img/og.jpg">
   <link rel="icon" href="/img/favicon.png" type="image/png">
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/wanted-sans@1.0.3/fonts/webfonts/variable/split/WantedSansVariable.css">
-  <link rel="stylesheet" href="/css/style.css?v=20261231b">
+  <link rel="stylesheet" href="/css/style.css?v=20261231d">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -54,13 +54,24 @@
     </div>
   </header>
 
+  <!-- 이벤트 팝업: 끝나면 이 aside와 아래 event.js 줄을 지웁니다 -->
+  <aside class="event" id="event" aria-labelledby="event-title" hidden>
+    <h2 id="event-title">전화로 예약하면 5% 할인</h2>
+    <p>연박 할인도 있으니 전화로 문의해 주세요.</p>
+    <a class="button" href="tel:010-7179-4299">010-7179-4299 전화하기</a>
+    <form>
+      <label><input type="checkbox" name="today"> 오늘 하루 띄우지 않기</label>
+      <button>닫기</button>
+    </form>
+  </aside>
+
   <main id="main">
     <section class="hero">
       <div class="hero-sea">
         <img src="/img/beach-1600.webp" srcset="/img/beach-800.webp 800w, /img/beach-1600.webp 1600w" sizes="(max-width: 760px) 100vw, 70vw" width="1600" height="973" fetchpriority="high" alt="하늘에서 본 대천해수욕장">
         <div class="hero-text">
-          <h1>대천 바다 여행,<br>난다펜션에서 쉬어가세요</h1>
-          <p>둘이 머무는 커플룸부터 최대 10명이 함께하는 복층 투룸까지 있습니다.</p>
+          <h1>대천해수욕장까지<br>걸어서 5분, 난다펜션</h1>
+          <p>둘만의 여행도, 최대 10명이 함께하는 모임도 편하게 머무세요.</p>
           <div class="buttons">
             <a class="button light" href="/reserv/">예약하기</a>
             <a class="button ghost" href="#rooms">객실 보기</a>
@@ -70,10 +81,19 @@
       <img class="hero-building" src="/img/exterior.webp" width="900" height="1341" alt="난다 간판이 걸린 회색 벽돌 건물의 펜션 외관">
     </section>
 
+    <section class="strengths" aria-label="난다펜션의 장점">
+      <ul class="wrap">
+        <li><strong>해변 도보 5분</strong>대천해수욕장</li>
+        <li><strong>최대 10명까지</strong>복층 투룸</li>
+        <li><strong>비 와도 바베큐</strong>천장 있는 바베큐장</li>
+        <li><strong>엘리베이터 있음</strong>객실 층까지 편하게</li>
+      </ul>
+    </section>
+
     <section id="rooms">
       <div class="wrap">
         <h2>객실 정보</h2>
-        <p>커플룸, 가족룸, 복층룸 등 다양한 객실이 있습니다. 엘리베이터가 있어 편하게 이동할 수 있습니다.</p>
+        <p>커플룸, 가족룸, 복층룸 등 다양한 객실이 있습니다.</p>
         <ul class="rooms">
           <li>
             <img src="/img/room-couplebed.webp" width="382" height="247" loading="lazy" alt="커플침대룸: 침대와 TV가 있는 객실">
@@ -205,7 +225,7 @@
     <section>
       <div class="wrap">
         <h2>위치</h2>
-        <p class="lead">충남 보령시 고잠2길 20-5</p>
+        <p class="lead">충남 보령시 고잠2길 20-5 (대천해수욕장까지 도보 5분)</p>
         <div class="location">
           <div>
             <div class="map" id="map" role="img" aria-label="난다펜션 위치 지도">
@@ -252,6 +272,7 @@
   </div>
 
   <script src="https://dapi.kakao.com/v2/maps/sdk.js?appkey=1cbcc6060a0aaa920d7ff019f63b4816&amp;autoload=false" defer></script>
+  <script src="/js/event.js?v=20261231" defer></script>
   <script src="/js/photos.js?v=20261231" defer></script>
   <script src="/js/map.js?v=20261230" defer></script>
 </body>
