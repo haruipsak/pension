@@ -77,7 +77,11 @@ section { padding: clamp(3rem, 7vw, 5.5rem) 0; }
 .rooms h3 { margin-top: .875rem; }
 .rooms p { margin-top: .125rem; }
 
-.rooms a { display: inline-block; padding: .375rem 0; font-weight: 600; }
+.rooms li { display: flex; flex-direction: column; align-items: flex-start; }
+.rooms li > * { max-width: 100%; }
+.rooms .photos { width: 100%; }
+.rooms .button { margin-top: auto; padding: .45rem 1.25rem; }
+.rooms p:last-of-type { margin-bottom: .875rem; }
 #rooms + section { padding-top: 0; }
 .photos { display: flex; aspect-ratio: 382 / 247; gap: .5rem; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: thin; }
 .photos img { flex: 0 0 88%; width: 88%; height: 100%; object-fit: cover; scroll-snap-align: start; }
@@ -125,6 +129,8 @@ section { padding: clamp(3rem, 7vw, 5.5rem) 0; }
 .location .route { margin-top: 1rem; }
 
 /* 예약 */
+.booking-link { display: none; }
+.booking-embed { margin-top: .5rem; }
 .booking { display: block; width: 100%; height: 2500px; margin-top: 1.5rem; border: 0; }
 
 /* 관광지 */
@@ -159,6 +165,10 @@ section { padding: clamp(3rem, 7vw, 5.5rem) 0; }
   .rooms { grid-template-columns: 1fr 1fr; gap: 1.5rem .875rem; }
   .rooms h3 { font-size: 1.0625rem; }
   .rooms p { font-size: .9375rem; }
+  .rooms .button { align-self: stretch; text-align: center; }
+  .booking-embed { display: none; }
+  .booking-link { display: block; margin-top: 1.75rem; }
+  .booking-link .button { display: block; padding: .95rem 1.5rem; font-size: 1.125rem; text-align: center; }
   .guide { grid-template-columns: 1fr; gap: 1.75rem; }
   .dining { grid-template-columns: 1fr 1fr; grid-template-rows: 230px 190px 190px; }
   .dining img:nth-child(1) { grid-column: 1 / 3; }
