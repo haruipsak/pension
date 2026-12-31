@@ -91,6 +91,12 @@ section { padding: clamp(3rem, 7vw, 5.5rem) 0; }
 .photo-dialog img + img { margin-top: .75rem; }
 html:has(dialog[open]) { overflow: hidden; }
 
+/* 장점 */
+.strengths { padding: 1.75rem 0; border-bottom: 1px solid var(--line); }
+.strengths ul { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem 1.5rem; margin-top: 0; margin-bottom: 0; padding: 0; list-style: none; }
+.strengths strong { display: block; color: var(--ink); font-size: 1.1875rem; }
+.distance { color: var(--blue); font-weight: 700; }
+
 /* 이용 안내 */
 .guide { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem 4rem; margin: 2rem 0 0; }
 .guide > div { padding-top: 1.25rem; border-top: 2px solid var(--ink); }
@@ -165,7 +171,9 @@ html:has(dialog[open]) { overflow: hidden; }
   .site-header nav a { padding: .75rem 0; font-size: .9375rem; white-space: nowrap; }
   .hero { grid-template-columns: 1fr; height: auto; }
   .hero-sea { height: 430px; }
-  .hero-building { height: 380px; }
+  .hero-building { height: 220px; }
+  .strengths ul { grid-template-columns: 1fr 1fr; }
+  .strengths strong { font-size: 1.0625rem; }
   .rooms { grid-template-columns: 1fr 1fr; gap: 1.5rem .875rem; }
   .rooms h3 { font-size: 1.0625rem; }
   .rooms p { font-size: .9375rem; }
